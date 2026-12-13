@@ -1,5 +1,7 @@
 # NullsAI — Troop-Aware Clash Royale AI (`RoyaleNet v1`)
 
+This project won't be continued, no new model update will be provided after this one as I don't want to waste compute on training it, thats why I'm releasing it for free
+
 Run and test troop-aware Clash Royale AI agents in Null's Royale using 100% FAIR (screen-visible) live observations.
 
 > **New in this update (`RoyaleNet v1`)**: Completely replaced the legacy replay-only model + 7-layer heuristic/table/JVM-forecast pipeline with a brand-new, end-to-end **troop-aware neural network** trained from scratch via multi-stage Reinforcement Learning (PPO + PFSP Self-Play League) on CRForge.
@@ -10,7 +12,7 @@ Run and test troop-aware Clash Royale AI agents in Null's Royale using 100% FAIR
 
 ---
 
-## Why We Replaced the Old Architecture
+## Why I replaced the old architecture
 
 The previous Hog 2.6 model (`models/hog-cycle/`) suffered from structural design flaws that couldn't be fixed by tuning:
 
