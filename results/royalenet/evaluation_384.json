@@ -1,0 +1,312 @@
+{
+  "checkpoint": "runs/v3/hog26_master/checkpoints/latest.pt",
+  "groups": 12,
+  "bench16": {
+    "games": 384,
+    "wins": 246,
+    "draws": 3,
+    "losses": 135,
+    "faults": 0,
+    "win_rate": 0.6406,
+    "score_rate": 0.6445,
+    "elapsed_s": 146.04,
+    "card_plays": {
+      "HogRider": 1983,
+      "Musketeer": 3502,
+      "Skeletons": 4061,
+      "IceGolemite": 3809,
+      "IceSpirits": 3764,
+      "Cannon": 1997,
+      "Log": 1277,
+      "Fireball": 42
+    },
+    "decks": {
+      "barrel-bait": {
+        "games": 24,
+        "wins": 22,
+        "draws": 1,
+        "losses": 1,
+        "win_rate": 0.9167,
+        "weakest_princess": 1582.5,
+        "crown_diff": 0.88,
+        "avg_seconds": 206.0,
+        "play_rate": 0.108
+      },
+      "buried-pressure": {
+        "games": 24,
+        "wins": 24,
+        "draws": 0,
+        "losses": 0,
+        "win_rate": 1.0,
+        "weakest_princess": 1750.5,
+        "crown_diff": 1.0,
+        "avg_seconds": 196.1,
+        "play_rate": 0.107
+      },
+      "graveyard-control": {
+        "games": 24,
+        "wins": 23,
+        "draws": 1,
+        "losses": 0,
+        "win_rate": 0.9583,
+        "weakest_princess": 1988.0,
+        "crown_diff": 1.12,
+        "avg_seconds": 206.0,
+        "play_rate": 0.1103
+      },
+      "ground-beatdown": {
+        "games": 24,
+        "wins": 10,
+        "draws": 0,
+        "losses": 14,
+        "win_rate": 0.4167,
+        "weakest_princess": 183.7,
+        "crown_diff": -0.12,
+        "avg_seconds": 226.9,
+        "play_rate": 0.1272
+      },
+      "air-beatdown": {
+        "games": 24,
+        "wins": 17,
+        "draws": 0,
+        "losses": 7,
+        "win_rate": 0.7083,
+        "weakest_princess": 576.2,
+        "crown_diff": 0.54,
+        "avg_seconds": 236.9,
+        "play_rate": 0.1207
+      },
+      "split-lane": {
+        "games": 24,
+        "wins": 3,
+        "draws": 0,
+        "losses": 21,
+        "win_rate": 0.125,
+        "weakest_princess": 99.8,
+        "crown_diff": -1.08,
+        "avg_seconds": 223.4,
+        "play_rate": 0.132
+      },
+      "bridge-pressure": {
+        "games": 24,
+        "wins": 5,
+        "draws": 0,
+        "losses": 19,
+        "win_rate": 0.2083,
+        "weakest_princess": 242.2,
+        "crown_diff": -0.75,
+        "avg_seconds": 226.1,
+        "play_rate": 0.1273
+      },
+      "siege": {
+        "games": 24,
+        "wins": 16,
+        "draws": 0,
+        "losses": 8,
+        "win_rate": 0.6667,
+        "weakest_princess": 1227.1,
+        "crown_diff": 0.33,
+        "avg_seconds": 224.1,
+        "play_rate": 0.1201
+      },
+      "golem-support": {
+        "games": 24,
+        "wins": 10,
+        "draws": 0,
+        "losses": 14,
+        "win_rate": 0.4167,
+        "weakest_princess": 645.5,
+        "crown_diff": -0.17,
+        "avg_seconds": 237.2,
+        "play_rate": 0.1266
+      },
+      "miner-mortar": {
+        "games": 24,
+        "wins": 21,
+        "draws": 1,
+        "losses": 2,
+        "win_rate": 0.875,
+        "weakest_princess": 1894.2,
+        "crown_diff": 0.79,
+        "avg_seconds": 200.1,
+        "play_rate": 0.1166
+      },
+      "hog-cycle": {
+        "games": 24,
+        "wins": 21,
+        "draws": 0,
+        "losses": 3,
+        "win_rate": 0.875,
+        "weakest_princess": 1188.5,
+        "crown_diff": 0.75,
+        "avg_seconds": 207.9,
+        "play_rate": 0.1115
+      },
+      "royal-giant": {
+        "games": 24,
+        "wins": 12,
+        "draws": 0,
+        "losses": 12,
+        "win_rate": 0.5,
+        "weakest_princess": 905.0,
+        "crown_diff": -0.12,
+        "avg_seconds": 241.5,
+        "play_rate": 0.13
+      },
+      "bait-mirror": {
+        "games": 24,
+        "wins": 23,
+        "draws": 0,
+        "losses": 1,
+        "win_rate": 0.9583,
+        "weakest_princess": 1809.6,
+        "crown_diff": 0.92,
+        "avg_seconds": 207.0,
+        "play_rate": 0.1171
+      },
+      "electro-giant": {
+        "games": 24,
+        "wins": 20,
+        "draws": 0,
+        "losses": 4,
+        "win_rate": 0.8333,
+        "weakest_princess": 1299.3,
+        "crown_diff": 0.83,
+        "avg_seconds": 199.4,
+        "play_rate": 0.1102
+      },
+      "ram-control": {
+        "games": 24,
+        "wins": 9,
+        "draws": 0,
+        "losses": 15,
+        "win_rate": 0.375,
+        "weakest_princess": 414.8,
+        "crown_diff": -0.21,
+        "avg_seconds": 230.9,
+        "play_rate": 0.1238
+      },
+      "spawner-control": {
+        "games": 24,
+        "wins": 10,
+        "draws": 0,
+        "losses": 14,
+        "win_rate": 0.4167,
+        "weakest_princess": 462.2,
+        "crown_diff": -0.17,
+        "avg_seconds": 255.6,
+        "play_rate": 0.1319
+      }
+    }
+  },
+  "holdout8": {
+    "games": 192,
+    "wins": 128,
+    "draws": 4,
+    "losses": 60,
+    "faults": 0,
+    "win_rate": 0.6667,
+    "score_rate": 0.6771,
+    "elapsed_s": 64.9,
+    "card_plays": {
+      "Musketeer": 1530,
+      "HogRider": 920,
+      "Skeletons": 1824,
+      "IceSpirits": 1686,
+      "IceGolemite": 1694,
+      "Cannon": 979,
+      "Log": 568,
+      "Fireball": 18
+    },
+    "decks": {
+      "holdout-gobgiant-sparky": {
+        "games": 24,
+        "wins": 1,
+        "draws": 0,
+        "losses": 23,
+        "win_rate": 0.0417,
+        "weakest_princess": 60.7,
+        "crown_diff": -1.17,
+        "avg_seconds": 209.4,
+        "play_rate": 0.1272
+      },
+      "holdout-midladder-witch": {
+        "games": 24,
+        "wins": 19,
+        "draws": 1,
+        "losses": 4,
+        "win_rate": 0.7917,
+        "weakest_princess": 1038.5,
+        "crown_diff": 0.67,
+        "avg_seconds": 232.4,
+        "play_rate": 0.1212
+      },
+      "holdout-3m-pump-hogs": {
+        "games": 24,
+        "wins": 1,
+        "draws": 0,
+        "losses": 23,
+        "win_rate": 0.0417,
+        "weakest_princess": 56.9,
+        "crown_diff": -1.42,
+        "avg_seconds": 190.8,
+        "play_rate": 0.1195
+      },
+      "holdout-miner-wb-marcher": {
+        "games": 24,
+        "wins": 23,
+        "draws": 0,
+        "losses": 1,
+        "win_rate": 0.9583,
+        "weakest_princess": 1538.2,
+        "crown_diff": 1.08,
+        "avg_seconds": 202.9,
+        "play_rate": 0.1137
+      },
+      "holdout-icebow-rocket": {
+        "games": 24,
+        "wins": 22,
+        "draws": 1,
+        "losses": 1,
+        "win_rate": 0.9167,
+        "weakest_princess": 2134.0,
+        "crown_diff": 1.08,
+        "avg_seconds": 200.4,
+        "play_rate": 0.1063
+      },
+      "holdout-egolem-healer": {
+        "games": 24,
+        "wins": 19,
+        "draws": 0,
+        "losses": 5,
+        "win_rate": 0.7917,
+        "weakest_princess": 576.9,
+        "crown_diff": 1.04,
+        "avg_seconds": 213.6,
+        "play_rate": 0.126
+      },
+      "holdout-gskeleton-loon": {
+        "games": 24,
+        "wins": 20,
+        "draws": 2,
+        "losses": 2,
+        "win_rate": 0.8333,
+        "weakest_princess": 2002.6,
+        "crown_diff": 0.75,
+        "avg_seconds": 201.7,
+        "play_rate": 0.1095
+      },
+      "holdout-exec-nado-hog": {
+        "games": 24,
+        "wins": 23,
+        "draws": 0,
+        "losses": 1,
+        "win_rate": 0.9583,
+        "weakest_princess": 2233.1,
+        "crown_diff": 0.92,
+        "avg_seconds": 190.4,
+        "play_rate": 0.1089
+      }
+    }
+  }
+}
