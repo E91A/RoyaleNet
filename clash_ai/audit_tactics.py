@@ -147,7 +147,7 @@ def run_audit(
                             hog_total += 1
                             if row >= 12:
                                 hog_bridge_plays += 1
-                        elif cname in ("Fireball", "Log") and has_lethal and row >= 20:
+                        elif has_lethal and ((cname == "Fireball" and row >= 22) or (cname == "Log" and row >= 14)):
                             lethal_taken += 1
                         if enemy_air and cname in ("Musketeer", "IceSpirits", "Fireball"):
                             air_responses += 1

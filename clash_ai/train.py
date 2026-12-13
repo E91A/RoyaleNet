@@ -70,7 +70,10 @@ class MatchupTracker:
         if not use_pfsp:
             name = rng.choice(self.deck_names)
             return name, ALL_TRAIN_DECKS[name]
-        weights = [(max(0.05, 1.0 - self.ema_wr[d]) ** p_power) + 0.08 for d in self.deck_names]
+        weights = [
+            ((max(0.05, 1.0 - self.ema_wr[d]) ** 1.5) * (max(0.18, self.ema_wr[d]) ** 0.5)) + 0.14
+            for d in self.deck_names
+        ]
         name = rng.choices(self.deck_names, weights=weights, k=1)[0]
         return name, ALL_TRAIN_DECKS[name]
 
@@ -282,7 +285,7 @@ def train(args: argparse.Namespace) -> None:
                 else:
                     opp_name, opp_deck = "hog-cycle", ALL_TRAIN_DECKS["hog-cycle"]
             else:
-                opp_name, opp_deck = tracker.sample_deck(py_rng, use_pfsp=use_pfsp, p_power=2.5)
+                opp_name, opp_deck = tracker.sample_deck(py_rng, use_pfsp=use_pfsp, p_power=args.pfsp_power)
             env_opp_deck_name[i] = opp_name
 
             if env_own_is_hog[i]:
@@ -353,13 +356,19 @@ def train(args: argparse.Namespace) -> None:
             cur_lr = args.lr_min + 0.5 * (args.lr - args.lr_min) * (1.0 + math.cos(math.pi * frac))
             for pg in optimizer.param_groups:
                 pg["lr"] = cur_lr
+            eps_end = args.card_eps if args.card_eps_end < 0.0 else args.card_eps_end
+            cur_card_eps = eps_end + 0.5 * (args.card_eps - eps_end) * (1.0 + math.cos(math.pi * frac))
+            ec_end = args.ent_card if args.ent_card_end < 0.0 else args.ent_card_end
+            cur_ent_card = ec_end + 0.5 * (args.ent_card - ec_end) * (1.0 + math.cos(math.pi * frac))
+            et_end = args.ent_tile if args.ent_tile_end < 0.0 else args.ent_tile_end
+            cur_ent_tile = et_end + 0.5 * (args.ent_tile - et_end) * (1.0 + math.cos(math.pi * frac))
 
             # Anneal auxiliary shaping weights gently as training progresses
             econ_w = args.econ_shaping * (1.0 - 0.5 * frac) if args.stage != "polish" else args.econ_shaping
             leak_pen = args.leak_penalty * (1.0 - 0.5 * frac) if args.stage != "polish" else args.leak_penalty
 
             # Periodically rotate decks, hand orders, seats, and PFSP matchups across all N envs
-            if update > start_update + 1 and (update - start_update) % args.rotate_every == 0:
+            if update > start_update + 1 and (update % args.rotate_every == 0) and (update % args.eval_every != 0):
                 reset_all_envs()
                 own_obs_cur = arena.observations[env_idx, env_seat]
                 opp_obs_cur = arena.observations[env_idx, 1 - env_seat]
@@ -441,7 +450,7 @@ def train(args: argparse.Namespace) -> None:
                     with torch.amp.autocast("cpu", dtype=torch.bfloat16, enabled=args.bf16):
                         env_act, card_ch, tile_ch, logp, val, next_h = model.act(
                             b_t, e_t, eid_t, em_t, hf_t, hid_t, g_t, sm_t, tm_t, h_own, pr_t,
-                            deterministic=False, card_eps=args.card_eps,
+                            deterministic=False, card_eps=cur_card_eps,
                         )
                     h_own = next_h
                     buf_card_act[t].copy_(card_ch)
@@ -683,7 +692,7 @@ def train(args: argparse.Namespace) -> None:
                         new_lp, c_ent, t_ent, v_tot, v_fair = model.evaluate_sequence(
                             mb_b, mb_e, mb_eid, mb_em, mb_hf, mb_hid, mb_g,
                             mb_sm, mb_tm, mb_d, mb_h0, mb_ca, mb_ta, mb_pr,
-                            card_eps=args.card_eps,
+                            card_eps=cur_card_eps,
                         )
                         vm = mb_val_m.float()
                         denom = vm.sum().clamp_min(1.0)
@@ -712,10 +721,24 @@ def train(args: argparse.Namespace) -> None:
                             pg_loss
                             + args.vf_coef * vf_loss
                             + 0.25 * args.vf_coef * vfair_loss
-                            - args.ent_card * mean_c_ent
-                            - args.ent_tile * mean_t_ent
+                            - cur_ent_card * mean_c_ent
+                            - cur_ent_tile * mean_t_ent
                         )
 
+                    if args.sym_kl > 0.0 and mb_b.shape[1] >= 2:
+                        with torch.amp.autocast("cpu", dtype=torch.bfloat16, enabled=args.bf16):
+                            sb, se, seid, sem = mb_b[:, :2], mb_e[:, :2], mb_eid[:, :2], mb_em[:, :2]
+                            shf, shid, sg = mb_hf[:, :2], mb_hid[:, :2], mb_g[:, :2]
+                            ssm, stm, sd, sh0 = mb_sm[:, :2], mb_tm[:, :2], mb_d[:, :2], mb_h0[:2]
+                            sca, sta = mb_ca[:, :2], mb_ta[:, :2]
+                            sbm, sem_f, sgm, stmm, stam = mirror_tensors_inplace(sb, se, sem, sg, stm, sta)
+                            lp_m, _, _, _, _ = model.evaluate_sequence(
+                                sbm, sem_f, seid, sem, shf, shid, sgm,
+                                ssm, stmm, sd, sh0, sca, stam, None, card_eps=cur_card_eps,
+                            )
+                            sym_vm = mb_val_m[:, :2].float()
+                            sym_loss = 0.5 * ((lp_m - new_lp[:, :2].detach()).pow(2) * sym_vm).sum() / sym_vm.sum().clamp_min(1.0)
+                            loss = loss + args.sym_kl * sym_loss
                     loss.backward()
                     nn.utils.clip_grad_norm_(model.parameters(), args.max_grad_norm)
                     optimizer.step()
@@ -849,8 +872,13 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--target-kl", type=float, default=0.03)
     p.add_argument("--vf-coef", type=float, default=0.5)
     p.add_argument("--ent-card", type=float, default=0.018)
+    p.add_argument("--ent-card-end", type=float, default=-1.0)
     p.add_argument("--ent-tile", type=float, default=0.006)
+    p.add_argument("--ent-tile-end", type=float, default=-1.0)
+    p.add_argument("--sym-kl", type=float, default=0.0, help="Horizontal mirror symmetry regularizer weight")
     p.add_argument("--card-eps", type=float, default=0.0, help="Uniform legal-slot exploration floor during training")
+    p.add_argument("--card-eps-end", type=float, default=-1.0, help="Final annealed card_eps (<0 keeps constant --card-eps)")
+    p.add_argument("--pfsp-power", type=float, default=2.5, help="PFSP hardness exponent for opponent deck sampling")
     p.add_argument("--max-grad-norm", type=float, default=1.0)
     p.add_argument("--tower-shaping", type=float, default=0.80)
     p.add_argument("--econ-shaping", type=float, default=0.12)

@@ -13,16 +13,12 @@ REPO = Path(__file__).resolve().parents[1]
 ADB = Path(shutil.which('adb') or 'C:/Program Files/Netease/MuMuPlayer/nx_main/adb.exe')
 
 
-def configure(firstlight, reference=None):
+def configure(firstlight):
     if not (firstlight / 'native_runner' / 'battle_env.py').is_file():
         raise ValueError('--firstlight must point to the FirstLight checkout containing native_runner/battle_env.py')
     sys.path.insert(1, str(firstlight.resolve()))
     import native_runner
     native_runner.__path__.insert(0, str(REPO / 'native_runner'))
-    if reference is not None:
-        if not (reference / 'engine' / 'rl' / 'banana_policy.py').is_file():
-            raise ValueError('--reference must point to the upstream clash-royale-ai checkout')
-        sys.path[1:1] = [str(reference.resolve() / 'src'), str(reference.resolve() / 'engine')]
 
 
 def account_id(tag):

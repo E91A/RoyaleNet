@@ -2,7 +2,7 @@
 
 Provides an identical 24-dim physical combat profile + canonical archetype ID
 for every card, character, building, projectile, and area effect, shared 1:1
-between CRForge training and NullsAI live inference.
+between CRForge training and live inference.
 """
 
 from __future__ import annotations

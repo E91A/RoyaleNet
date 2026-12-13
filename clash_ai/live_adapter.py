@@ -1,8 +1,7 @@
-"""Drop-in NullsAI live policy adapter for RoyaleNet.
+"""Live policy adapter for RoyaleNet.
 
-Plugs cleanly into NullsAI's `memory_runner/run.py` (using ONLY the exact FAIR
-ObservationV1 from `native_runner/live_probe/live_observation.py`), with zero
-dependency on the old model, cochon123/clash-royale-ai, CRForge JVM, or lookup tables.
+Consumes 100% FAIR ObservationV1 snapshots from `native_runner/live_probe/live_observation.py`
+using a single self-contained RoyaleNet checkpoint.
 """
 
 from __future__ import annotations
@@ -16,7 +15,7 @@ import numpy as np
 import torch
 
 from .model import RoyaleNet, RoyaleNetConfig
-from .obs_extractor import COLS, extract_from_nullsai
+from .obs_extractor import COLS, extract_from_live_obs
 from .stat_catalog import StatCatalog
 
 
@@ -67,7 +66,7 @@ class PublicElixirTracker:
 
 
 class NeuralMemoryPolicy:
-    """Drop-in replacement for NullsAI's MemoryPolicy powered by RoyaleNet."""
+    """Live FAIR policy controller powered by RoyaleNet."""
 
     def __init__(
         self,
@@ -107,14 +106,6 @@ class NeuralMemoryPolicy:
         self.elixir_tick = 0
         self.balance_settles_at = 0
         self.deployments: list[tuple[int, int, tuple[int, int], set[int]]] = []
-
-        # Compatibility attributes for NullsAI run.py ready-log
-        self.responses = None
-        self.bush_response = None
-        self.context = None
-        self.match_strategy = None
-        self.rollout_head = None
-        self.forecast = None
 
         if controller is None:
             from native_runner.live_probe.live_actions import AdbTouchController, LivePlayDispatcher, TouchLayout
@@ -184,7 +175,7 @@ class NeuralMemoryPolicy:
             self.episode_id = obs.episode_id
             self.h.zero_()
 
-        feats = extract_from_nullsai(
+        feats = extract_from_live_obs(
             obs, self.builder.bundle, self.catalog,
             est_enemy_elixir=est_enemy_elixir, elixir_cap=self.elixir_cap,
         )
@@ -230,7 +221,7 @@ class NeuralMemoryPolicy:
                 "decision", tick=obs.tick, hand=hand_names, elixir=own.elixir_exact,
                 spendable_elixir=round(self.elixir_cap or own.elixir_exact, 3),
                 est_enemy_elixir=round(est_enemy_elixir, 2),
-                planner="royalenet_v1", reason="wait", card="", target=None,
+                planner="royalenet_v2", reason="wait", card="", target=None,
                 value=round(v_est, 3), inference_ms=round(infer_ms, 3),
             )
             return
@@ -245,7 +236,7 @@ class NeuralMemoryPolicy:
             "decision", tick=obs.tick, hand=hand_names, elixir=own.elixir_exact,
             spendable_elixir=round(self.elixir_cap or own.elixir_exact, 3),
             est_enemy_elixir=round(est_enemy_elixir, 2),
-            planner="royalenet_v1", reason="neural_play", card=cname,
+            planner="royalenet_v2", reason="neural_play", card=cname,
             target=[col * 1000 + 500, row * 1000 + 500],
             value=round(v_est, 3), inference_ms=round(infer_ms, 3),
         )

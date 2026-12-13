@@ -1,4 +1,4 @@
-"""Deck suites for Hog 2.6 training, NullsAI 16-deck benchmark, and held-out generalization."""
+"""Deck suites for Hog 2.6 training, 16-deck benchmark, and held-out generalization."""
 
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ HOG_26: list[str] = [
     "Log",
 ]
 
-# Exact 16-deck NullsAI benchmark (from NullsAI/memory_runner/general_defense_decks.json)
+# Exact 16-deck benchmark suite covering all major Clash Royale archetypes
 BENCHMARK_16_DECKS: dict[str, list[str]] = {
     "barrel-bait": [
         "GoblinBarrel", "Princess", "GoblinGang", "Knight",

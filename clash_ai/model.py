@@ -8,7 +8,7 @@ Designed for:
    Level 2: Card-conditioned 32x18 spatial tile distribution (only when playing a card)
 3. Asymmetric CTDE Critic (Actor is 100% FAIR; Critic gets optional privileged enemy
    elixir/hand branch during training for low-variance GAE).
-4. Blazing-fast CPU training & <2ms single-thread inference for NullsAI live deployment.
+4. Blazing-fast CPU training & <5ms single-thread inference for live deployment.
 """
 
 from __future__ import annotations

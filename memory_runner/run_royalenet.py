@@ -1,14 +1,13 @@
-"""Live NullsAI runner powered by RoyaleNet (troop-aware FAIR actor-critic).
+"""Live Clash Royale runner powered by RoyaleNet (troop-aware FAIR actor-critic).
 
-Drop-in replacement for `memory_runner/run.py` that uses a single self-contained
-RoyaleNet checkpoint (~3 MB) with zero dependency on the legacy model,
-cochon123/clash-royale-ai, CRForge JVM, or heuristic lookup tables.
+Uses a single self-contained RoyaleNet checkpoint (~3.25 MB) with zero external
+heuristics, lookup tables, or simulator runtime dependencies.
 
-Usage (from NullsAI repo root):
+Usage (from repository root):
     python memory_runner/run_royalenet.py \
         --firstlight D:/FirstLight \
         --player-tag YOUR_PLAYER_TAG \
-        --checkpoint models/royalenet/royalenet_hog26_v1.pt \
+        --checkpoint models/royalenet/royalenet_hog26_v2.pt \
         --log .runtime/match-01.jsonl
 """
 
@@ -23,7 +22,7 @@ from pathlib import Path
 
 from runtime import ADB, REPO, account_id, bridge, configure
 
-# Ensure NullsAI repository root (containing `clash_ai/`) is importable
+# Ensure repository root (containing `clash_ai/`) is importable
 if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
 
@@ -62,10 +61,10 @@ def observe_stable_frame(client, cursor, deadline, stop_file, log):
 
 
 def main() -> None:
-    p = argparse.ArgumentParser(description="Run RoyaleNet live in an authorized NullsAI environment.")
+    p = argparse.ArgumentParser(description="Run RoyaleNet live in an authorized test environment.")
     p.add_argument("--player-tag", required=True)
     p.add_argument("--log", type=Path, required=True)
-    p.add_argument("--checkpoint", type=Path, default=REPO / "models" / "royalenet" / "royalenet_hog26_v1.pt")
+    p.add_argument("--checkpoint", type=Path, default=REPO / "models" / "royalenet" / "royalenet_hog26_v2.pt")
     p.add_argument("--wait", type=float, default=65.0)
     p.add_argument("--observe-only", action="store_true")
     p.add_argument("--placement-input", choices=("drag", "tap"), default="drag")
@@ -78,7 +77,7 @@ def main() -> None:
     p.add_argument("--decision-ticks", type=int, default=8, help="Minimum ticks between decisions (default 8 = 0.4s)")
     args = p.parse_args()
 
-    configure(args.firstlight, reference=None)
+    configure(args.firstlight)
     from support import limit_cpu
 
     limit_cpu()
@@ -96,7 +95,7 @@ def main() -> None:
 
     actor = None
     if not args.observe_only:
-        from clash_ai.nullsai_adapter import NeuralMemoryPolicy
+        from clash_ai.live_adapter import NeuralMemoryPolicy
 
         actor = NeuralMemoryPolicy(
             builder,
@@ -125,7 +124,7 @@ def main() -> None:
         candidates = client.reader.prepare_kickoff() if prepare else 0
         log(
             "ready",
-            reader="NullsAI/native_runner",
+            reader="native_runner",
             policy="RoyaleNet",
             checkpoint=str(args.checkpoint) if not args.observe_only else None,
             mode="observe" if args.observe_only else "play",

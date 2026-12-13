@@ -1,4 +1,4 @@
-"""FAIR observation extraction: compiled C fast path for CRForge + exact-parity Python path for NullsAI."""
+"""FAIR observation extraction: compiled C fast path for CRForge + exact-parity live Python path."""
 
 from __future__ import annotations
 
@@ -267,7 +267,7 @@ class CRForgeExtractor:
         return result
 
 
-def extract_from_nullsai(
+def extract_from_live_obs(
     obs: Any,
     bundle: Any,
     catalog: StatCatalog,
@@ -275,7 +275,7 @@ def extract_from_nullsai(
     est_enemy_elixir: float,
     elixir_cap: float | None = None,
 ) -> dict[str, np.ndarray]:
-    """Exact-parity pure-Python FAIR feature extractor for NullsAI live ObservationV1."""
+    """Exact-parity pure-Python FAIR feature extractor for live ObservationV1 frames."""
     board = np.zeros((1, C_BOARD, ROWS, COLS), dtype=np.float32)
     entities = np.zeros((1, N_ENT, F_ENT), dtype=np.float32)
     entity_ids = np.zeros((1, N_ENT), dtype=np.int64)

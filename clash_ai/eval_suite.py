@@ -1,4 +1,4 @@
-"""Fast vectorized evaluation harness for Hog 2.6 across the 16-deck NullsAI benchmark,
+"""Fast vectorized evaluation harness for Hog 2.6 across the 16-deck benchmark,
 8 strictly held-out unseen decks, and head-to-head neural checkpoint tournaments.
 """
 
@@ -40,7 +40,7 @@ def evaluate_suite(
     """Run paired both-seat matches across all decks in `decks` using vectorized arena.
 
     Each group plays every deck from both seat 0 and seat 1 with identically shuffled hands,
-    matching the exact NullsAI 16-deck evaluation methodology.
+    matching the exact paired-seat 16-deck evaluation methodology.
     """
     was_training = model.training
     model.eval()

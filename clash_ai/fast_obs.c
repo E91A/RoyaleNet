@@ -1,5 +1,5 @@
 /* Ultra-fast C feature extractor for CRForge VectorBattle Schema v4 observations.
- * Produces 100% FAIR actor tensors identical to the NullsAI live Python extractor,
+ * Produces 100% FAIR actor tensors identical to the live Python extractor,
  * plus training-only CTDE privileged critic features and conservation potentials.
  *
  * Compile: gcc -O3 -march=native -shared -fPIC fast_obs.c -o libfast_obs.so -lm

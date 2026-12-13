@@ -1,4 +1,0 @@
-*.json -text
-match-strategy.json whitespace=trailing-space,space-before-tab,cr-at-eol
-*.pt binary
-*.npz binary

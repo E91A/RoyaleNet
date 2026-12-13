@@ -1,6 +1,6 @@
-"""Exact numerical parity test between CRForge C extractor (fast_obs.c) and NullsAI Python extractor.
+"""Exact numerical parity test between CRForge C extractor (fast_obs.c) and live Python extractor.
 
-Constructs identical battle frames in both CRForge Schema v4 format and NullsAI ObservationV1 format
+Constructs identical battle frames in both CRForge Schema v4 format and live ObservationV1 format
 (using FirstLight's production_semantic_bundle) and asserts exact numerical equality across ALL
 tensors: board (28x32x18), entities (32x40), entity_ids, entity_mask, hand_feats (5x30), hand_ids,
 globals (64), slot_mask (5), and tile_masks (4x576), as well as identical RoyaleNet logits!
@@ -18,11 +18,11 @@ from crforge_env import LadderConfig, ScriptedBot, VectorBattle
 
 from .decks import BENCHMARK_16_DECKS, HOG_26
 from .model import RoyaleNet, RoyaleNetConfig
-from .obs_extractor import CRForgeExtractor, TILES, extract_from_nullsai
+from .obs_extractor import CRForgeExtractor, TILES, extract_from_live_obs
 from .stat_catalog import StatCatalog
 
 
-def test_crforge_nullsai_parity(
+def test_crforge_live_parity(
     firstlight_dir: str = "FirstLight_CR",
     crforge_install: str = "crforge/env/build/install/env",
     tables_dir: str = "/home/bench/.crforge/tables/16.635.8",
@@ -68,7 +68,7 @@ def test_crforge_nullsai_parity(
                 arena.actions[i, 1] = bot(arena.observations[i, 1], arena.masks[i, 1], rng)
             arena.step()
 
-        # Compare C extraction vs NullsAI Python extraction on all 4 live mid-battle states!
+        # Compare C extraction vs live Python extraction on all 4 mid-battle states!
         c_feats = ext.extract(arena.observations[:, 0], arena.masks[:, 0], compute_priv=False, compute_potentials=False)
 
         # Monkey-patch bundle mock that returns exact vid for synthetic native_data_global_id
@@ -182,7 +182,7 @@ def test_crforge_nullsai_parity(
                 ),
             )
 
-            py_feats = extract_from_nullsai(obs_v1, parity_bundle, catalog, est_enemy_elixir=est_enemy)
+            py_feats = extract_from_live_obs(obs_v1, parity_bundle, catalog, est_enemy_elixir=est_enemy)
 
             for key in ("board", "entities", "entity_ids", "entity_mask", "hand_feats", "hand_ids", "globals", "slot_mask", "tile_masks"):
                 a = c_feats[key][i : i + 1].astype(np.float32)
@@ -220,7 +220,7 @@ def test_crforge_nullsai_parity(
                 assert int(c_out[0].item()) == int(p_out[0].item()), f"Action mismatch on env {i}: {c_out[0]} vs {p_out[0]}"
                 max_diffs["value_out"] = max(max_diffs.get("value_out", 0.0), abs(float(c_out[4].item()) - float(p_out[4].item())))
 
-        print("CRForge <-> NullsAI EXACT PARITY CHECK MAX DIFFS:")
+        print("CRForge <-> Live Extractor EXACT PARITY CHECK MAX DIFFS:")
         for k, v in max_diffs.items():
             print(f"  {k:14s}: {v:.2e}")
         for k in ("board", "entities", "entity_ids", "entity_mask", "hand_feats", "hand_ids", "globals", "slot_mask", "tile_masks", "value_out"):
@@ -229,4 +229,4 @@ def test_crforge_nullsai_parity(
 
 
 if __name__ == "__main__":
-    test_crforge_nullsai_parity()
+    test_crforge_live_parity()

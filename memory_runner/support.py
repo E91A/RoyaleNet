@@ -1,14 +1,6 @@
 import ctypes
 import os
 
-def model_points(out):
-    import torch
-    tiles = torch.arange(576)
-    xy = torch.stack(((tiles % 32 + .5) / 32, (tiles // 32 + .5) / 18), dim=1)
-    if out.get('offset') is not None:
-        xy = (xy + out['offset'][0].detach().cpu() * torch.tensor([.5 / 32, .5 / 18])).clamp(0, 1)
-    return torch.round(xy * torch.tensor([18000., 32000.])).long().numpy()
-
 
 def limit_cpu():
     if os.name != 'nt':
