@@ -1,0 +1,437 @@
+{
+  "unseen_64": {
+    "prediction_higher": 16,
+    "score_higher": 20,
+    "score_tied": 21,
+    "decks": 64,
+    "win_rate_by_deck": [
+      0.836914,
+      0.796875,
+      0.873047
+    ],
+    "win_delta_by_deck": [
+      -0.004883,
+      -0.030273,
+      0.020508
+    ],
+    "on_v32_games": {
+      "games": 1024,
+      "wins": 862,
+      "draws": 4,
+      "losses": 158,
+      "score": 0.84375,
+      "events": 35399,
+      "hits": 21455,
+      "top1": 0.60609,
+      "v32_top1_same_states": 0.61038,
+      "top3": 0.8107,
+      "first_reveals": 7200,
+      "first_top1": 0.047083,
+      "first_hits": 339,
+      "v32_first_hits": 378,
+      "v32_first": 0.0525,
+      "first_top3": 0.153194,
+      "v32_first_top3": 0.164306,
+      "repeat_top1": 0.74882,
+      "v32_repeat": 0.75283,
+      "nll": 1.4426,
+      "v32_nll": 1.4025,
+      "uniform_over_cycle": 0.33594,
+      "seconds": 170.0
+    },
+    "v33": {
+      "games": 1024,
+      "wins": 857,
+      "draws": 6,
+      "losses": 161,
+      "score": 0.83984,
+      "events": 36543,
+      "hits": 21939,
+      "top1": 0.60036,
+      "v32_top1_same_states": 0.60406,
+      "top3": 0.81531,
+      "first_reveals": 7229,
+      "first_top1": 0.046479,
+      "first_hits": 336,
+      "v32_first_hits": 350,
+      "v32_first": 0.048416,
+      "first_top3": 0.15341,
+      "v32_first_top3": 0.16005,
+      "repeat_top1": 0.73695,
+      "v32_repeat": 0.74108,
+      "nll": 1.4417,
+      "v32_nll": 1.4028,
+      "uniform_over_cycle": 0.3276,
+      "seconds": 172.8
+    },
+    "score_delta_ci": [
+      -0.00391,
+      -0.03125,
+      0.02344
+    ],
+    "first_gain_ci": [
+      -0.0114,
+      0.00014
+    ],
+    "forecast_gain_ci": [
+      -0.00584,
+      -0.00283
+    ]
+  },
+  "mirror": {
+    "v33": {
+      "games": 256,
+      "wins": 148,
+      "draws": 1,
+      "losses": 107,
+      "score": 0.58008,
+      "events": 7922,
+      "hits": 5824,
+      "top1": 0.73517,
+      "v32_top1_same_states": 0.83287,
+      "top3": 0.95241,
+      "first_reveals": 1608,
+      "first_top1": 0.532338,
+      "first_hits": 856,
+      "v32_first_hits": 773,
+      "v32_first": 0.480721,
+      "first_top3": 0.83209,
+      "v32_first_top3": 0.827114,
+      "repeat_top1": 0.78682,
+      "v32_repeat": 0.92255,
+      "nll": 0.7891,
+      "v32_nll": 0.5339,
+      "uniform_over_cycle": 0.51053,
+      "seconds": 50.5
+    },
+    "score_ci": [
+      0.58008,
+      0.51562,
+      0.64453
+    ],
+    "by_side": [
+      0.546875,
+      0.61328125
+    ],
+    "by_opening": [
+      0.54296875,
+      0.6171875
+    ]
+  },
+  "original_holdout": {
+    "prediction_higher": 4,
+    "score_higher": 4,
+    "score_tied": 3,
+    "decks": 8,
+    "win_rate_by_deck": [
+      0.817708,
+      0.598958,
+      0.984375
+    ],
+    "win_delta_by_deck": [
+      0.020833,
+      -0.057292,
+      0.088542
+    ],
+    "on_v32_games": {
+      "games": 192,
+      "wins": 153,
+      "draws": 2,
+      "losses": 37,
+      "score": 0.80208,
+      "events": 6369,
+      "hits": 3727,
+      "top1": 0.58518,
+      "v32_top1_same_states": 0.58455,
+      "top3": 0.81614,
+      "first_reveals": 1339,
+      "first_top1": 0.057506,
+      "first_hits": 77,
+      "v32_first_hits": 69,
+      "v32_first": 0.051531,
+      "first_top3": 0.164302,
+      "v32_first_top3": 0.15758,
+      "repeat_top1": 0.72565,
+      "v32_repeat": 0.72644,
+      "nll": 1.5394,
+      "v32_nll": 1.5478,
+      "uniform_over_cycle": 0.32677,
+      "seconds": 38.2
+    },
+    "v33": {
+      "games": 192,
+      "wins": 157,
+      "draws": 0,
+      "losses": 35,
+      "score": 0.81771,
+      "events": 6062,
+      "hits": 3478,
+      "top1": 0.57374,
+      "v32_top1_same_states": 0.57275,
+      "top3": 0.8037,
+      "first_reveals": 1352,
+      "first_top1": 0.06213,
+      "first_hits": 84,
+      "v32_first_hits": 75,
+      "v32_first": 0.055473,
+      "first_top3": 0.175296,
+      "v32_first_top3": 0.170858,
+      "repeat_top1": 0.72059,
+      "v32_repeat": 0.72123,
+      "nll": 1.5784,
+      "v32_nll": 1.5865,
+      "uniform_over_cycle": 0.3065,
+      "seconds": 38.1
+    },
+    "score_delta_ci": [
+      0.01562,
+      -0.03646,
+      0.06771
+    ],
+    "first_gain_ci": [
+      -0.00601,
+      0.01803
+    ],
+    "forecast_gain_ci": [
+      -0.00264,
+      0.00392
+    ]
+  },
+  "new_24": {
+    "prediction_higher": 11,
+    "score_higher": 9,
+    "score_tied": 12,
+    "decks": 24,
+    "win_rate_by_deck": [
+      0.848958,
+      0.765625,
+      0.921875
+    ],
+    "win_delta_by_deck": [
+      0.0625,
+      0.010417,
+      0.119792
+    ],
+    "on_v32_games": {
+      "games": 192,
+      "wins": 151,
+      "draws": 1,
+      "losses": 40,
+      "score": 0.78906,
+      "events": 6337,
+      "hits": 3753,
+      "top1": 0.59224,
+      "v32_top1_same_states": 0.59381,
+      "top3": 0.79722,
+      "first_reveals": 1362,
+      "first_top1": 0.0558,
+      "first_hits": 76,
+      "v32_first_hits": 71,
+      "v32_first": 0.052129,
+      "first_top3": 0.137298,
+      "v32_first_top3": 0.155653,
+      "repeat_top1": 0.7391,
+      "v32_repeat": 0.74211,
+      "nll": 1.5115,
+      "v32_nll": 1.4584,
+      "uniform_over_cycle": 0.31491,
+      "seconds": 38.4
+    },
+    "v33": {
+      "games": 192,
+      "wins": 163,
+      "draws": 0,
+      "losses": 29,
+      "score": 0.84896,
+      "events": 6335,
+      "hits": 3717,
+      "top1": 0.58674,
+      "v32_top1_same_states": 0.5869,
+      "top3": 0.79763,
+      "first_reveals": 1367,
+      "first_top1": 0.054865,
+      "first_hits": 75,
+      "v32_first_hits": 61,
+      "v32_first": 0.044623,
+      "first_top3": 0.131675,
+      "v32_first_top3": 0.149963,
+      "repeat_top1": 0.73309,
+      "v32_repeat": 0.73611,
+      "nll": 1.513,
+      "v32_nll": 1.4566,
+      "uniform_over_cycle": 0.31289,
+      "seconds": 37.8
+    },
+    "score_delta_ci": [
+      0.0599,
+      -0.00521,
+      0.1276
+    ],
+    "first_gain_ci": [
+      -0.0088,
+      0.01618
+    ],
+    "forecast_gain_ci": [
+      -0.00484,
+      0.0016
+    ]
+  },
+  "stress_64": {
+    "prediction_higher": 12,
+    "score_higher": 11,
+    "score_tied": 44,
+    "decks": 64,
+    "win_rate_by_deck": [
+      0.917969,
+      0.878906,
+      0.953125
+    ],
+    "win_delta_by_deck": [
+      0.011719,
+      -0.03125,
+      0.054688
+    ],
+    "on_v32_games": {
+      "games": 256,
+      "wins": 232,
+      "draws": 0,
+      "losses": 24,
+      "score": 0.90625,
+      "events": 7945,
+      "hits": 4952,
+      "top1": 0.62329,
+      "v32_top1_same_states": 0.6292,
+      "top3": 0.79862,
+      "first_reveals": 1796,
+      "first_top1": 0.04343,
+      "first_hits": 78,
+      "v32_first_hits": 94,
+      "v32_first": 0.052339,
+      "first_top3": 0.14755,
+      "v32_first_top3": 0.162027,
+      "repeat_top1": 0.79265,
+      "v32_repeat": 0.79769,
+      "nll": 1.4331,
+      "v32_nll": 1.3862,
+      "uniform_over_cycle": 0.32121,
+      "seconds": 40.5
+    },
+    "v33": {
+      "games": 256,
+      "wins": 235,
+      "draws": 0,
+      "losses": 21,
+      "score": 0.91797,
+      "events": 8318,
+      "hits": 5285,
+      "top1": 0.63537,
+      "v32_top1_same_states": 0.63657,
+      "top3": 0.81017,
+      "first_reveals": 1792,
+      "first_top1": 0.060826,
+      "first_hits": 109,
+      "v32_first_hits": 92,
+      "v32_first": 0.051339,
+      "first_top3": 0.167411,
+      "v32_first_top3": 0.162388,
+      "repeat_top1": 0.79314,
+      "v32_repeat": 0.79727,
+      "nll": 1.3902,
+      "v32_nll": 1.3525,
+      "uniform_over_cycle": 0.32694,
+      "seconds": 41.6
+    },
+    "score_delta_ci": [
+      0.01172,
+      -0.03125,
+      0.05469
+    ],
+    "first_gain_ci": [
+      -0.02057,
+      0.00332
+    ],
+    "forecast_gain_ci": [
+      -0.00902,
+      -0.00313
+    ]
+  },
+  "fresh_holdout": {
+    "prediction_higher": 3,
+    "score_higher": 4,
+    "score_tied": 3,
+    "decks": 8,
+    "win_rate_by_deck": [
+      0.875,
+      0.71875,
+      0.989583
+    ],
+    "win_delta_by_deck": [
+      0.052083,
+      0.0,
+      0.119792
+    ],
+    "on_v32_games": {
+      "games": 192,
+      "wins": 158,
+      "draws": 0,
+      "losses": 34,
+      "score": 0.82292,
+      "events": 5776,
+      "hits": 3290,
+      "top1": 0.5696,
+      "v32_top1_same_states": 0.56943,
+      "top3": 0.79952,
+      "first_reveals": 1337,
+      "first_top1": 0.061331,
+      "first_hits": 82,
+      "v32_first_hits": 83,
+      "v32_first": 0.062079,
+      "first_top3": 0.175019,
+      "v32_first_top3": 0.167539,
+      "repeat_top1": 0.72269,
+      "v32_repeat": 0.72223,
+      "nll": 1.5708,
+      "v32_nll": 1.5751,
+      "uniform_over_cycle": 0.32023,
+      "seconds": 35.5
+    },
+    "v33": {
+      "games": 192,
+      "wins": 168,
+      "draws": 0,
+      "losses": 24,
+      "score": 0.875,
+      "events": 5958,
+      "hits": 3434,
+      "top1": 0.57637,
+      "v32_top1_same_states": 0.57234,
+      "top3": 0.80346,
+      "first_reveals": 1337,
+      "first_top1": 0.060583,
+      "first_hits": 81,
+      "v32_first_hits": 58,
+      "v32_first": 0.043381,
+      "first_top3": 0.169035,
+      "v32_first_top3": 0.157068,
+      "repeat_top1": 0.7256,
+      "v32_repeat": 0.72538,
+      "nll": 1.5324,
+      "v32_nll": 1.5446,
+      "uniform_over_cycle": 0.31662,
+      "seconds": 36.0
+    },
+    "score_delta_ci": [
+      0.05208,
+      -0.01042,
+      0.11458
+    ],
+    "first_gain_ci": [
+      -0.01705,
+      0.01431
+    ],
+    "forecast_gain_ci": [
+      -0.00384,
+      0.0039
+    ]
+  }
+}

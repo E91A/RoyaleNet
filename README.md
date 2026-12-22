@@ -1,6 +1,43 @@
-# RoyaleNet — Troop-Aware Clash Royale AI (`v2`)
+# RoyaleNet · Hog 2.6 Cycle
 
-> **Project status**: This project won't be continued — no new model updates will be provided after this release, so the final trained model (`RoyaleNet v2`) and full training/evaluation codebase are released here for free.
+RoyaleNet is a recurrent Clash Royale policy trained in [CRForge](https://github.com/voonhous/crforge). It uses the visible battlefield, cards in hand and public play history to choose when to wait, which card to play and where to place it.
+
+**[Download the v3.3 checkpoint](https://github.com/E91A/RoyaleNet/raw/refs/heads/main/models/royalenet/royalenet_hog26_v33.pt)** · [Model and usage](models/royalenet/README.md) · [Evaluation](results/royalenet/README.md) · [Game-by-game results](results/royalenet/v3.3/unseen_64.csv)
+
+## v3.3 simulator release
+
+The latest model adds six learned strategy options to the frozen v3.2 policy. For each card and the option to wait, it estimates the likely reply, elixir trade and risk of a counterattack. During training, the simulator explored 28,800 alternatives across 400 positions. At inference time, the network chooses an action without running additional simulations.
+
+**v3.3 won 857 of 1,024 games (83.69%) against 64 unseen deck combinations.** Each version faced the same scripted opponent on eight opening deals per deck, playing both sides. Draws count as zero wins.
+
+| CRForge evaluation | v3.2 | v3.3 |
+|---|---:|---:|
+| Unseen decks, wins / games | 862 / 1,024 (84.18%) | 857 / 1,024 (83.69%) |
+| Correct next-card predictions on 35,399 plays | 61.04% | 60.61% |
+| Correct predictions on 7,200 first reveals | 5.25% | 4.71% |
+
+The paired win-rate change was **−0.49 percentage points** (95% interval from −3.03 to +2.05). The test did not establish a gain on unseen decks or reach the 90% target. Both forecasts were scored on the same public positions from v3.2 games. A first reveal is the first time the opponent plays a particular card in a match.
+
+In a separate Hog 2.6 mirror matchup, v3.3 beat v3.2 **148 times**, drew once and lost 107 times. These results measure simulator play. Performance against human players is unknown.
+
+### Load v3.3 on CPU
+
+From the repository root, install NumPy and PyTorch with `python -m pip install numpy torch`. The checkpoint contains the earlier model weights and stat catalog.
+
+```python
+from clash_ai.royalenet_v33 import load_v33
+
+net, catalog, metadata = load_v33("models/royalenet/royalenet_hog26_v33.pt")
+print(metadata["version"], metadata["update"])  # 3.3 102
+```
+
+Run `python -m unittest clash_ai.test_v33` to check the file and run a CPU inference test. See the [simulator example](models/royalenet/README.md#use-v33-in-crforge) for action selection and opponent forecasts.
+
+The existing live runner, training scripts and benchmark commands below use the [v2 checkpoint](models/royalenet/royalenet_hog26_v2.pt). The v3.3 architecture requires its [own loader](clash_ai/royalenet_v33.py).
+
+---
+
+## RoyaleNet v2
 
 An end-to-end **troop-aware Clash Royale AI** focused on **Hog 2.6 Cycle**, trained completely from scratch via multi-stage Reinforcement Learning (long-horizon Recurrent PPO + symmetric two-lane distillation + PFSP Self-Play League) on the tick-exact CRForge simulator using **100% FAIR (screen-visible) observations**.
 
@@ -12,7 +49,7 @@ An end-to-end **troop-aware Clash Royale AI** focused on **Hog 2.6 Cycle**, trai
 
 ---
 
-## How `RoyaleNet` Works (Plain-English Overview)
+## How RoyaleNet v2 works
 
 `RoyaleNet` (`clash_ai/model.py`, **754,885 parameters**) is a single end-to-end Actor-Critic neural network designed specifically around Clash Royale's physics and tempo:
 
@@ -46,7 +83,7 @@ Trained completely from scratch on a 4-core CPU VPS (AVX-512 BF16) using CRForge
 
 ---
 
-## Benchmark Results
+## RoyaleNet v2 benchmarks
 
 Full raw metrics and breakdowns: [results/royalenet/README.md](results/royalenet/README.md) · [evaluation_384.json](results/royalenet/evaluation_384.json).
 
@@ -95,6 +132,8 @@ Full raw metrics and breakdowns: [results/royalenet/README.md](results/royalenet
 ```text
 clash_ai/                  # RoyaleNet architecture, C/Python FAIR extractors, training & evaluation
   model.py                 # Spatial U-Net + Entity-Hand Attention + GRU hierarchical Actor-Critic
+  royalenet_v33.py         # v3.3 simulator policy, next-card forecast and checkpoint loader
+  test_v33.py              # CPU checkpoint and inference tests
   stat_catalog.py          # Level-11 24-dim physical combat profiles for 1,275 units/cards
   fast_obs.c               # Compiled C feature extractor for CRForge training
   obs_extractor.py         # CRForge C bridge + exact-parity live Python extractor
@@ -114,13 +153,13 @@ memory_runner/             # Minimal live match launcher for authorized test env
   support.py               # Low-impact CPU affinity helper
   requirements.txt         # Minimal runtime Python dependencies
 native_runner/             # Low-level live memory observation reader & touch dispatcher
-models/royalenet/          # Published single-file RoyaleNet v2 checkpoint (3.25 MB)
-results/royalenet/         # Full 384-game benchmark & 192-game unseen holdout results
+models/royalenet/          # v3.3 simulator checkpoint and v2 runner checkpoint
+results/royalenet/         # v3.3 paired results and v2 benchmarks
 ```
 
 ---
 
-## Quick Start: Live Match Runner
+## Live match runner for v2
 
 `memory_runner/run_royalenet.py` requires only Python, PyTorch CPU, the minimal packages in `memory_runner/requirements.txt`, your FirstLight checkout, and the bundled `models/royalenet/royalenet_hog26_v2.pt` checkpoint (no JDK or simulator needed at runtime):
 
@@ -141,7 +180,7 @@ python -m venv .venv
 
 ---
 
-## Offline Evaluation & Training (CRForge)
+## Offline evaluation and training for v2 (CRForge)
 
 To reproduce the 384-game benchmark, run the tactical/latency audit, verify extractor parity, or continue training on a Linux machine with CRForge installed:
 
